@@ -166,12 +166,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // ===== KONFIGURASI ABSTRACT API (VALIDASI EMAIL) =====
             // Ganti tulisan di bawah ini dengan API Key Anda dari app.abstractapi.com
-            const abstractApiKey = "SK0945643ecfe646fcbcb3c8d60f14d286";
+            const abstractApiKey = "4e32666b07c74e4fa6b1481bc8b8856e";
             const validationUrl = `https://emailvalidation.abstractapi.com/v1/?api_key=${abstractApiKey}&email=${encodeURIComponent(userEmail)}`;
 
             try {
                 // [TAHAP 1] Validasi Email (Hanya berjalan jika API Key sudah diubah)
-                if (abstractApiKey !== "TARUH_API_KEY_ABSTRACT_ANDA_DISINI") {
+                if (abstractApiKey !== "4e32666b07c74e4fa6b1481bc8b8856e") {
                     const validationResponse = await fetch(validationUrl);
                     const validationData = await validationResponse.json();
 
