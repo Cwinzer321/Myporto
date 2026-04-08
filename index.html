@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Porto</title>
+
+    <!-- Favicon / Gambar di Browser Tab -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Raihan Yasykur<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="home" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content reveal">
+                <h1> <span class="gradient-text">Raihan</span></h1>
+                <h3 class="typing-text">Saya seorang <span id="typewriter"></span></h3>
+                <p>Membangun jembatan antara estetika visual dan efisiensi kode. Fokus pada pengembangan produk digital
+                    yang user-centric, terstruktur, dan berstandar industri. Digital product designer & developer.</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-primary">Hubungi Saya</a>
+                    <a href="#projects" class="btn btn-secondary">Lihat Portofolio</a>
+                </div>
+            </div>
+            <div class="hero-img reveal fade-right">
+                <div class="img-container">
+                    <img src="assets/profile1.png" alt="Raihan Avatar" class="profile-img active">
+                    <img src="assets/profile2.jpg" alt="Raihan Avatar 2" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Tentang <span class="gradient-text">Saya</span></h2>
+            </div>
+            <div class="about-container">
+                <div class="about-text reveal fade-up">
+                    <p>Pengembang Web dengan keahlian mendalam di bidang UI/UX dan sistem aplikasi modern. Saya ahli
+                        dalam mengubah paradigma teknologi terbaru menjadi solusi digital yang tangguh dan estetis.
+                        Dengan dedikasi pada keunggulan fungsionalitas dan kemudahan penggunaan, saya memastikan setiap
+                        arsitektur perangkat lunak yang saya bangun memberikan nilai nyata bagi pengguna dan standar
+                        industri.</p>
+                    <p>Saya memadukan logika pemrograman yang presisi dengan prinsip desain yang berpusat pada pengguna.
+                        Setiap baris kode dan elemen visual dirancang untuk menciptakan pengalaman digital yang mulus,
+                        intuitif, dan profesional. Keahlian saya mencakup pengembangan front-end, back-end, dan desain
+                        antarmuka yang responsif serta berstandar industri.</p>
+                    <div class="about-stats">
+                        <!-- <div class="stat-item">
+                            <h3>3+</h3>
+                            <p>Tahun Pengalaman</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>10+</h3>
+                            <p>Proyek Rampung</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>Tingkat Presisi</p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Keahlian <span class="gradient-text">Teknikal</span></h2>
+            </div>
+            <div class="skills-container reveal fade-up">
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="tag"><i class="fab fa-html5"></i> HTML5</span>
+                        <span class="tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+                        <span class="tag"><i class="fab fa-js"></i> JavaScript</span>
+                        <span class="tag"><i class="fab fa-react"></i> React.js</span>
+                        <span class="tag"><i class="fab fa-vuejs"></i> Vue.js</span>
+                        <span class="tag"><i class="fas fa-wind"></i> Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <div class="skill-tags">
+                        <span class="tag"><i class="fab fa-node"></i> Node.js</span>
+                        <span class="tag"><i class="fab fa-python"></i> Python</span>
+                        <span class="tag"><i class="fab fa-php"></i> PHP</span>
+                        <!-- <span class="tag"><i class="fas fa-server"></i> Express</span> -->
+                        <span class="tag"><i class="fas fa-database"></i> SQL</span>
+                        <!-- <span class="tag"><i class="fas fa-leaf"></i> MongoDB</span> -->
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools & Cloud</h3>
+                    <div class="skill-tags">
+                        <span class="tag"><i class="fab fa-git-alt"></i> Git</span>
+                        <span class="tag"><i class="fab fa-docker"></i> Docker</span>
+                        <!-- <span class="tag"><i class="fab fa-aws"></i> AWS</span> -->
+                        <span class="tag"><i class="fas fa-fire"></i> Firebase</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Mobile & Desain</h3>
+                    <div class="skill-tags">
+                        <span class="tag"><i class="fab fa-android"></i> Flutter</span>
+                        <span class="tag"><i class="fab fa-react"></i> React Native</span>
+                        <span class="tag"><i class="fab fa-figma"></i> Figma</span>
+                        <span class="tag"><i class="fas fa-paint-brush"></i> UI/UX</span>
+                        <!-- <span class="tag"><i class="fas fa-vector-square"></i> Adobe XD</span> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>My <span class="gradient-text">Projects</span></h2>
+            </div>
+            <div class="projects-slider-container reveal fade-up">
+                <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+
+                <div class="projects-grid" id="projectsSlider">
+                    <!-- Project 1 -->
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="assets/image.png" alt="Thumbnail Kalender Akademik 2026">
+                        </div>
+                        <div class="project-info">
+                            <h3>Kalender Akademik 2026</h3>
+                            <p>Utilitas manajemen waktu komprehensif bergaya antarmuka mutakhir (Glassmorphism),
+                                terintegrasi penuh dengan kendali modifikasi manipulasi drag-and-drop.</p>
+                            <div class="project-tags">
+                                <span>HTML</span><span>CSS</span><span>JS</span>
+                            </div>
+                            <a href="https://cwinzer321.github.io/kalender-2026/" class="project-link">Lihat Proyek <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="assets/Screenshot 2026-04-08 120133.png" alt="Thumbnail Jejak Keinginan">
+                        </div>
+                        <div class="project-info">
+                            <h3>Jejak Keinginan</h3>
+                            <p>Aplikasi finansial adaptif yang dioptimalkan untuk merekam preferensi portofolio alokasi
+                                finansial melalui sistem persistensi memori lokal lintas komputasi.</p>
+                            <div class="project-tags">
+                                  <span>HTML</span><span>CSS</span><span>JS</span>
+                            </div>
+                            <a href="https://cwinzer321.github.io/wishlist/index.html" class="project-link">Lihat
+                                Proyek <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Project 3 -->
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="assets/encrypsi.png" alt="Thumbnail Secure Encryptor">
+                        </div>
+                        <div class="project-info">
+                            <h3>Secure Encryptor</h3>
+                            <p>Perangkat lunak sekuriti berbasis Python (GUI) yang berfokus pada ketepatan proteksi
+                                privasi melalui metodologi lapisan dekripsi Advance Encryption Standard.</p>
+                            <div class="project-tags">
+                                <span>Python</span><span>Security</span><span>GUI</span>
+                            </div>
+                            <a href="#" class="project-link">Lihat Proyek <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Project 4 (Baru) -->
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="assets/poster_padiku.png" alt="Thumbnail Mobile App UI">
+                        </div>
+                        <div class="project-info">
+                            <h3>Padiku - Aplikasi Scan Padi</h3>
+                            <p> Desain antarmuka aplikasi mobile untuk membantu petani mendeteksi penyakit tanaman padi.
+                        Menawarkan pengalaman pengguna yang intuitif dengan fitur pemindaian cepat dan informasi
+                        diagnosis yang mudah dipahami.</p>
+                            <div class="project-tags">
+                                <span>Figma</span><span>UI/UX</span><span>Mobile</span>
+                            </div>
+                            <a href="https://www.figma.com/proto/aKhkhbgsG6X9HssvDVXTEO/PADIKU?node-id=4157-747&p=f&t=jHK4Nin85Wnia9eZ-0&scaling=scale-down&content-scaling=fixed&page-id=138%3A2&starting-point-node-id=4157%3A747" class="project-link">Lihat Proyek <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Project 5 (Baru) -->
+                    <!-- <div class="project-card">
+                        <div class="project-img">
+                            <img src="assets/thumb_cloud_api.png" alt="Thumbnail Cloud API Service">
+                        </div>
+                        <div class="project-info">
+                            <h3>Cloud API Service</h3>
+                            <p>Pengembangan arsitektur backend scalable menggunakan serverless function dan dukungan
+                                manajemen basis data real-time asinkron.</p>
+                            <div class="project-tags">
+                                <span>Node.js</span><span>AWS</span><span>Backend</span>
+                            </div>
+                            <a href="#" class="project-link">Lihat Proyek <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div> -->
+                 <!-- Project 5 -->
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="assets/jadwalsholat.png" alt="Thumbnail Jadwal Sholat">
+                        </div>
+                        <div class="project-info">
+                            <h3>Jadwal Sholat</h3>
+                            <p>Aplikasi jadwal sholat berbasis web yang menampilkan waktu sholat berdasarkan lokasi pengguna. Dilengkapi dengan fitur notifikasi dan informasi arah kiblat.</p>
+                            <div class="project-tags">
+                                <span>Python</span><span>Security</span><span>GUI</span>
+                            </div>
+                            <a href="https://cwinzer321.github.io/Jadwal-Sholat/" class="project-link">Lihat Proyek <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Mari <span class="gradient-text">Berjejaring</span></h2>
+            </div>
+            <div class="contact-container reveal fade-up">
+                <div class="contact-info">
+                    <h3>Terbuka untuk Diskusi Profesional</h3>
+                    <p>Saya menyediakan ketersediaan secara berkala untuk mengeksplorasi perancangan produk industri
+                        digital skala kompleks, rekayasa antarmuka (UI/UX) mutakhir, serta menelaah tawaran prospek
+                        kolaborasi bisnis esensial Anda.</p>
+                    <div class="contact-methods">
+                        <div class="method">
+                            <i class="fas fa-envelope"></i>
+                            <span>raihanyasykur9.1@gmail.com</span>
+                        </div>
+                        <div class="method">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Indonesia</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/Cwinzer321"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/raihan-yaskur"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/raihanyasykur18_/"><i class="fab fa-instagram"></i></a>
+                        <!-- <a href="#"><i class="fab fa-twitter"></i></a> -->
+                    </div>
+                </div>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" required placeholder="Nama Anda">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" required placeholder="Email Anda">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="5" required placeholder="Pesan Anda"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Kirim Sekarang <i
+                            class="fas fa-paper-plane"></i></button>
+                    <div class="form-status" id="formStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2020 Raihan Yasykur.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <a href="#home" class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
