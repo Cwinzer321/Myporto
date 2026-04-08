@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const userEmail = formData.get('email');
 
             // ===== KONFIGURASI ABSTRACT API (VALIDASI EMAIL) =====
-            const abstractApiKey = "4e32666b07c74e4fa6b1481bc8b8856e";
+            const abstractApiKey = "SK0945643ecfe646fcbcb3c8d60f14d286";
             const validationUrl = `https://emailvalidation.abstractapi.com/v1/?api_key=${abstractApiKey}&email=${encodeURIComponent(userEmail)}`;
 
             try {
