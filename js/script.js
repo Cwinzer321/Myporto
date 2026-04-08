@@ -150,52 +150,75 @@ document.addEventListener('DOMContentLoaded', () => {
     const formStatus = document.getElementById('formStatus');
 
     if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const submitBtn = contactForm.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
             
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            // Ubah teks loading
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengecek Email...';
             submitBtn.disabled = true;
 
-            // ===== PENTING: Ganti URL di bawah ini dengan URL ("Endpoint") dari akun Formspree Anda =====
             const targetURL = "https://formspree.io/f/mreodqve";
-
             const formData = new FormData(contactForm);
+            const userEmail = formData.get('email');
 
-            fetch(targetURL, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
+            // ===== KONFIGURASI ABSTRACT API (VALIDASI EMAIL) =====
+            // Ganti tulisan di bawah ini dengan API Key Anda dari app.abstractapi.com
+            const abstractApiKey = "4e32666b07c74e4fa6b1481bc8b8856e"; 
+            const validationUrl = `https://emailvalidation.abstractapi.com/v1/?api_key=${abstractApiKey}&email=${encodeURIComponent(userEmail)}`;
+
+            try {
+                // [TAHAP 1] Validasi Email (Hanya berjalan jika API Key sudah diubah)
+                if (abstractApiKey !== "TARUH_API_KEY_ABSTRACT_ANDA_DISINI") {
+                    const validationResponse = await fetch(validationUrl);
+                    const validationData = await validationResponse.json();
+
+                    // Jika Abstract API membalas bahwa email "UNDELIVERABLE" (mati / salah)
+                    if (validationData.deliverability === "UNDELIVERABLE") {
+                        formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Alamat email tidak aktif / palsu. Harap gunakan email asli.</span>';
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        
+                        setTimeout(() => { formStatus.innerHTML = ''; }, 6000);
+                        return; // Hentikan script di sini, jangan kirim pesan ke formspree
+                    }
                 }
-            })
-            .then(response => {
+
+                // [TAHAP 2] Kirim Data ke Formspree
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim Pesan...';
+
+                const response = await fetch(targetURL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
                 if (response.ok) {
                     contactForm.reset();
                     formStatus.innerHTML = '<span class="success-msg" style="color:#28a745; margin-top:10px; display:block;"><i class="fas fa-check-circle"></i> Pesan berhasil dikirim. Saya akan segera membalas!</span>';
                 } else {
-                    response.json().then(data => {
-                        if (Object.hasOwn(data, 'errors')) {
-                            formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> ' + data["errors"].map(error => error["message"]).join(", ") + '</span>';
-                        } else {
-                            formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Ups! Ada masalah saat mengirim formulir Anda.</span>';
-                        }
-                    })
+                    const data = await response.json();
+                    if (Object.hasOwn(data, 'errors')) {
+                        formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> ' + data["errors"].map(error => error["message"]).join(", ") + '</span>';
+                    } else {
+                        formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Ups! Ada masalah saat mengirim formulir Anda.</span>';
+                    }
                 }
-            })
-            .catch(error => {
-                formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Ups! Ada masalah jaringan, coba lagi.</span>';
-            })
-            .finally(() => {
+
+            } catch (error) {
+                formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Ups! Ada kendala jaringan (API Error). Coba lagi nanti.</span>';
+            } finally {
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
                 
                 setTimeout(() => {
                     formStatus.innerHTML = '';
                 }, 5000);
-            });
+            }
         });
     }
 
