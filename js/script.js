@@ -164,20 +164,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(contactForm);
             const userEmail = formData.get('email');
 
-            // [TAHAP 1] Validasi Internal Pintar (Anti API Key)
-            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-            const badDomains = ["example.com", "test.com", "fake.com"];
-            const domainBiasa = userEmail.split('@')[1];
-
-            if (!emailRegex.test(userEmail) || (domainBiasa && badDomains.includes(domainBiasa.toLowerCase()))) {
-                formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Alamat email tidak aktif / menggunakan domain palsu. Harap ketik email asli yang benar.</span>';
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-                
-                setTimeout(() => { formStatus.innerHTML = ''; }, 6000);
-                return; // Batalkan Pengiriman
-            }
-
             try {
                 // [TAHAP 2] Kirim Data ke Formspree
                 submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim Pesan...';
