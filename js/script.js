@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
        2. STICKY NAVBAR ON SCROLL
     ========================================= */
     const navbar = document.querySelector('.navbar');
-    
+
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
        3. ACTIVE NAV LINK ON SCROLL
     ========================================= */
     const sections = document.querySelectorAll('section, header');
-    
+
     window.addEventListener('scroll', () => {
         let current = '';
         const scrollY = window.pageYOffset;
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sections.forEach(section => {
             const sectionHeight = section.offsetHeight;
             const sectionTop = section.offsetTop - 100;
-            
+
             if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
                 current = section.getAttribute('id');
             }
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function type() {
         // Current word
         const currentWord = words[wordIndex];
-        
+
         // Determine whether to add or remove char
         if (isDeleting) {
             charIndex--;
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!isDeleting && charIndex === currentWord.length) {
             typeSpeed = 2000; // Pause at end of word
             isDeleting = true;
-        } 
+        }
         // Word is fully deleted
         else if (isDeleting && charIndex === 0) {
             isDeleting = false;
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         rootMargin: "0px 0px -50px 0px"
     };
 
-    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+    const revealOnScroll = new IntersectionObserver(function (entries, observer) {
         entries.forEach(entry => {
             if (!entry.isIntersecting) {
                 return;
@@ -152,10 +152,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+
             const submitBtn = contactForm.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
-            
+
             // Ubah teks loading
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengecek Email...';
             submitBtn.disabled = true;
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // ===== KONFIGURASI ABSTRACT API (VALIDASI EMAIL) =====
             // Ganti tulisan di bawah ini dengan API Key Anda dari app.abstractapi.com
-            const abstractApiKey = "4e32666b07c74e4fa6b1481bc8b8856e"; 
+            const abstractApiKey = "SK0945643ecfe646fcbcb3c8d60f14d286";
             const validationUrl = `https://emailvalidation.abstractapi.com/v1/?api_key=${abstractApiKey}&email=${encodeURIComponent(userEmail)}`;
 
             try {
@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Alamat email tidak aktif atau menggunakan domain palsu. Harap gunakan email asli.</span>';
                         submitBtn.innerHTML = originalText;
                         submitBtn.disabled = false;
-                        
+
                         setTimeout(() => { formStatus.innerHTML = ''; }, 6000);
                         return; // Hentikan script di sini, jangan kirim pesan ke formspree
                     }
@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } finally {
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
-                
+
                 setTimeout(() => {
                     formStatus.innerHTML = '';
                 }, 5000);
@@ -253,9 +253,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (projectsSlider && prevBtn && nextBtn) {
         let cardWidth = projectsSlider.querySelector('.project-card').offsetWidth + 30; // 30 is the gap
-        
+
         window.addEventListener('resize', () => {
-            if(projectsSlider.querySelector('.project-card')) {
+            if (projectsSlider.querySelector('.project-card')) {
                 cardWidth = projectsSlider.querySelector('.project-card').offsetWidth + 30;
             }
         });
@@ -277,28 +277,28 @@ document.addEventListener('DOMContentLoaded', () => {
             autoplayInterval = setInterval(() => {
                 // Hapus hover dari semua card
                 projectCards.forEach(card => card.classList.remove('auto-hover'));
-                
+
                 // Pindah ke card selanjutnya
                 currentHoverIndex++;
                 if (currentHoverIndex >= projectCards.length) {
                     currentHoverIndex = 0;
                     projectsSlider.scrollTo({ left: 0, behavior: 'smooth' });
                 }
-                
+
                 const activeCard = projectCards[currentHoverIndex];
                 activeCard.classList.add('auto-hover');
-                
+
                 // Pastikan card yang mendapat efek hover selalu berada di layar (agar slider ikut geser)
                 const sliderRect = projectsSlider.getBoundingClientRect();
                 const cardRect = activeCard.getBoundingClientRect();
-                
+
                 // Gunakan scrollBy khusus untuk slider agar TIDAK menyeret posisi layar utama (window)
                 if (cardRect.right > sliderRect.right) {
                     projectsSlider.scrollBy({ left: cardWidth, behavior: 'smooth' });
                 } else if (cardRect.left < sliderRect.left && currentHoverIndex !== 0) {
                     projectsSlider.scrollBy({ left: -cardWidth, behavior: 'smooth' });
                 }
-                
+
             }, 2000); // Ganti card yang di-hover setiap 2 detik
         };
 
@@ -315,10 +315,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sliderContainer) {
             sliderContainer.addEventListener('mouseenter', stopAutoplay);
             sliderContainer.addEventListener('mouseleave', startAutoplay);
-            
+
             // Tambahan untuk HP (sentuhan/touch)
-            sliderContainer.addEventListener('touchstart', stopAutoplay, {passive: true});
-            sliderContainer.addEventListener('touchend', startAutoplay, {passive: true});
+            sliderContainer.addEventListener('touchstart', stopAutoplay, { passive: true });
+            sliderContainer.addEventListener('touchend', startAutoplay, { passive: true });
         }
     }
 
