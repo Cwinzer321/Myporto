@@ -165,24 +165,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const userEmail = formData.get('email');
 
             // ===== KONFIGURASI ABSTRACT API (VALIDASI EMAIL) =====
-            // Ganti tulisan di bawah ini dengan API Key Anda dari app.abstractapi.com
             const abstractApiKey = "4e32666b07c74e4fa6b1481bc8b8856e";
             const validationUrl = `https://emailvalidation.abstractapi.com/v1/?api_key=${abstractApiKey}&email=${encodeURIComponent(userEmail)}`;
 
             try {
-                // [TAHAP 1] Validasi Email (Hanya berjalan jika API Key sudah diubah)
-                if (abstractApiKey !== "4e32666b07c74e4fa6b1481bc8b8856e") {
-                    const validationResponse = await fetch(validationUrl);
-                    const validationData = await validationResponse.json();
+                // [TAHAP 1] Validasi Email (Pasti Berjalan)
+                const validationResponse = await fetch(validationUrl);
+                const validationData = await validationResponse.json();
 
-                    // Jika API Key salah atau ada error dari Abstract API
-                    if (validationData.error) {
-                        formStatus.innerHTML = `<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-exclamation-triangle"></i> Sistem Error: ${validationData.error.message} (Cek API Key Anda).</span>`;
-                        submitBtn.innerHTML = originalText;
-                        submitBtn.disabled = false;
-                        setTimeout(() => { formStatus.innerHTML = ''; }, 7000);
-                        return; // Hentikan script
-                    }
+                // Jika API Key salah atau ada error dari Abstract API
+                if (validationData.error) {
+                    formStatus.innerHTML = `<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-exclamation-triangle"></i> Sistem Error: ${validationData.error.message} (Cek API Key Anda).</span>`;
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    setTimeout(() => { formStatus.innerHTML = ''; }, 7000);
+                    return; // Hentikan script
+                }
 
                     // Jika Abstract API membalas bahwa email "UNDELIVERABLE" (mati / palsu) atau "UNKNOWN"
                     if (validationData.deliverability === "UNDELIVERABLE" || validationData.deliverability === "UNKNOWN" || !validationData.is_valid_format.value) {
@@ -193,7 +191,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         setTimeout(() => { formStatus.innerHTML = ''; }, 6000);
                         return; // Hentikan script di sini, jangan kirim pesan ke formspree
                     }
-                }
 
                 // [TAHAP 2] Kirim Data ke Formspree
                 submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim Pesan...';
