@@ -164,34 +164,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(contactForm);
             const userEmail = formData.get('email');
 
-            // ===== KONFIGURASI ABSTRACT API (VALIDASI EMAIL) =====
-            const abstractApiKey = "4e32666b07c74e4fa6b1481bc8b8856e";
-            const validationUrl = `https://emailvalidation.abstractapi.com/v1/?api_key=${abstractApiKey}&email=${encodeURIComponent(userEmail)}`;
+            // [TAHAP 1] Validasi Internal Pintar (Anti API Key)
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            const badDomains = ["example.com", "test.com", "fake.com"];
+            const domainBiasa = userEmail.split('@')[1];
+
+            if (!emailRegex.test(userEmail) || (domainBiasa && badDomains.includes(domainBiasa.toLowerCase()))) {
+                formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Alamat email tidak aktif / menggunakan domain palsu. Harap ketik email asli yang benar.</span>';
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                setTimeout(() => { formStatus.innerHTML = ''; }, 6000);
+                return; // Batalkan Pengiriman
+            }
 
             try {
-                // [TAHAP 1] Validasi Email (Pasti Berjalan)
-                const validationResponse = await fetch(validationUrl);
-                const validationData = await validationResponse.json();
-
-                // Jika API Key salah atau ada error dari Abstract API
-                if (validationData.error) {
-                    formStatus.innerHTML = `<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-exclamation-triangle"></i> Sistem Error: ${validationData.error.message} (Cek API Key Anda).</span>`;
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.disabled = false;
-                    setTimeout(() => { formStatus.innerHTML = ''; }, 7000);
-                    return; // Hentikan script
-                }
-
-                    // Jika Abstract API membalas bahwa email "UNDELIVERABLE" (mati / palsu) atau "UNKNOWN"
-                    if (validationData.deliverability === "UNDELIVERABLE" || validationData.deliverability === "UNKNOWN" || !validationData.is_valid_format.value) {
-                        formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Alamat email tidak aktif atau menggunakan domain palsu. Harap gunakan email asli.</span>';
-                        submitBtn.innerHTML = originalText;
-                        submitBtn.disabled = false;
-
-                        setTimeout(() => { formStatus.innerHTML = ''; }, 6000);
-                        return; // Hentikan script di sini, jangan kirim pesan ke formspree
-                    }
-
                 // [TAHAP 2] Kirim Data ke Formspree
                 submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim Pesan...';
 
