@@ -175,9 +175,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     const validationResponse = await fetch(validationUrl);
                     const validationData = await validationResponse.json();
 
-                    // Jika Abstract API membalas bahwa email "UNDELIVERABLE" (mati / salah)
-                    if (validationData.deliverability === "UNDELIVERABLE") {
-                        formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Alamat email tidak aktif / palsu. Harap gunakan email asli.</span>';
+                    // Jika API Key salah atau ada error dari Abstract API
+                    if (validationData.error) {
+                        formStatus.innerHTML = `<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-exclamation-triangle"></i> Sistem Error: ${validationData.error.message} (Cek API Key Anda).</span>`;
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        setTimeout(() => { formStatus.innerHTML = ''; }, 7000);
+                        return; // Hentikan script
+                    }
+
+                    // Jika Abstract API membalas bahwa email "UNDELIVERABLE" (mati / palsu) atau "UNKNOWN"
+                    if (validationData.deliverability === "UNDELIVERABLE" || validationData.deliverability === "UNKNOWN" || !validationData.is_valid_format.value) {
+                        formStatus.innerHTML = '<span class="error-msg" style="color:#dc3545; margin-top:10px; display:block;"><i class="fas fa-times-circle"></i> Alamat email tidak aktif atau menggunakan domain palsu. Harap gunakan email asli.</span>';
                         submitBtn.innerHTML = originalText;
                         submitBtn.disabled = false;
                         
